@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Page — A Complete HTML Example</title>
+  <meta name="description" content="A complete, working HTML page demonstrating semantic structure.">
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #fff;
+    }
+    .wrap { max-width: 70ch; margin: 0 auto; padding: 1.5rem; }
+
+    /* Skip link: visible only on keyboard focus. */
+    .skip {
+      position: absolute; left: 1rem; top: -3rem;
+      background: var(--brand); color: #fff;
+      padding: .5rem 1rem; border-radius: 4px;
+      transition: top .15s;
+    }
+    .skip:focus { top: 1rem; }
+
+    header { border-bottom: 1px solid var(--line); }
+    nav ul { display: flex; gap: 1rem; list-style: none; flex-wrap: wrap; }
+    nav a { color: var(--brand); text-decoration: none; }
+    nav a:hover, nav a:focus { text-decoration: underline; }
+
+    h1 { font-size: 2rem; margin: 1.5rem 0 .5rem; }
+    h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+    p, ul, ol, table, form { margin-bottom: 1rem; }
+
+    figure { margin: 1.5rem 0; }
+    svg { display: block; max-width: 100%; height: auto; }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid var(--line); padding: .5rem .75rem; text-align: left; }
+    thead th { background: #f3f4f6; }
+
+    label { display: block; font-weight: 600; margin-bottom: .25rem; }
+    input, textarea {
+      width: 100%; padding: .5rem;
+      border: 1px solid var(--line); border-radius: 4px;
+      font: inherit;
+    }
+    .field { margin-bottom: 1rem; }
+    button {
+      background: var(--brand); color: #fff; border: 0;
+      padding: .6rem 1.2rem; border-radius: 4px;
+      font: inherit; cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+
+    aside {
+      border-left: 4px solid var(--brand);
+      background: #f3f4f6;
+      padding: 1rem; margin: 1.5rem 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 2rem; padding-top: 1rem;
+      color: var(--muted); font-size: .9rem;
+    }
+
+    /* One breakpoint is enough for a page this simple. */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      .wrap { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#main">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <h1>A Complete HTML Demo Page</h1>
+      <p>
+        Everything below is plain HTML and CSS in a single file. There is no
+        framework, no build step and nothing to install. Edit the code on the
+        left and this preview updates as you type.
+      </p>
+
+      <section id="features">
+        <h2>Semantic structure</h2>
+        <p>
+          This page uses the elements that describe what content <em>is</em>,
+          not how it looks. Screen readers turn them into landmarks a user can
+          jump between:
+        </p>
+        <ul>
+          <li><strong>header</strong> — introductory content and the site nav</li>
+          <li><strong>nav</strong> — a block of navigation links</li>
+          <li><strong>main</strong> — the primary content, one per page</li>
+          <li><strong>article</strong> — a self-contained piece of content</li>
+          <li><strong>section</strong> — a thematic grouping with a heading</li>
+          <li><strong>aside</strong> — related but tangential content</li>
+          <li><strong>footer</strong> — closing content for its nearest section</li>
+        </ul>
+
+        <figure>
+          <svg viewBox="0 0 400 120" width="400" height="120" role="img"
+               aria-label="Bar chart showing values of 40, 75 and 55">
+            <rect x="20"  y="60" width="80" height="50" fill="#2563eb"></rect>
+            <rect x="130" y="20" width="80" height="90" fill="#60a5fa"></rect>
+            <rect x="240" y="45" width="80" height="65" fill="#93c5fd"></rect>
+            <line x1="10" y1="110" x2="390" y2="110" stroke="#1f2937" stroke-width="2"></line>
+          </svg>
+          <figcaption>
+            An inline SVG with a text alternative. Because it is markup rather
+            than an image file, it stays sharp at any size and needs no request.
+          </figcaption>
+        </figure>
+
+        <aside>
+          <strong>Try this:</strong> change the <code>fill</code> colour on one
+          of the bars, or add a fourth <code>rect</code>. The preview redraws
+          immediately.
+        </aside>
+      </section>
+
+      <section id="data">
+        <h2>A data table</h2>
+        <p>Tables are for tabular data. The caption and header cells matter:</p>
+        <table>
+          <caption>Page weight by asset type</caption>
+          <thead>
+            <tr>
+              <th scope="col">Asset</th>
+              <th scope="col">Size</th>
+              <th scope="col">Requests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>HTML</td><td>8 KB</td><td>1</td></tr>
+            <tr><td>CSS</td><td>0 KB (inline)</td><td>0</td></tr>
+            <tr><td>Images</td><td>0 KB (inline SVG)</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="contact">
+        <h2>A working form</h2>
+        <p>
+          Every input has a label tied to it by <code>id</code>. The browser
+          validates the email field and the required fields with no JavaScript.
+        </p>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>A demo page from HTMLCodeExamples.com. Copy it and make it yours.</p>
+    </div>
+  </footer>
+</body>
+</html>
